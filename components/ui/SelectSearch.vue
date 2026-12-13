@@ -1,20 +1,37 @@
 <template>
   <div class="space-y-1" ref="dropdownRef">
-    <label v-if="label" :for="id" class="block text-sm font-medium text-gray-700">
+    <label v-if="label" :for="id" class="block text-[11px] font-extrabold uppercase tracking-[0.1em] text-navy-600">
       {{ label }} <span v-if="required" class="text-red-500">*</span>
     </label>
+    <div v-if="visibleSearch" class="relative">
+      <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-navy-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+      </svg>
+      <input
+        ref="searchInput"
+        v-model="searchQuery"
+        type="search"
+        class="w-full rounded-xl border border-navy-100 bg-[#FBFCFE] py-3 pl-10 pr-4 text-[14px] text-navy-950 placeholder-navy-400 transition-all focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10"
+        :placeholder="searchPlaceholder || 'Search...'"
+        aria-label="Search options"
+        @focus="openFromSearch"
+        @input="openFromSearch"
+      />
+    </div>
     <div class="relative">
       <button
         :id="id"
         type="button"
         @click="toggleDropdown"
-        class="flex w-full items-center justify-between rounded border border-gray-300 bg-white px-4 py-2.5 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand transition-colors disabled:opacity-50 disabled:bg-gray-50"
-        :class="modelValue === '' && placeholder ? 'text-gray-500' : 'text-gray-900'"
+        class="flex w-full items-center justify-between rounded-xl border border-navy-100 bg-[#FBFCFE] px-4 py-3 text-[14px] focus:border-brand focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10 transition-all disabled:opacity-50 disabled:bg-[#F6F8FB]"
+        :class="[modelValue === '' && placeholder ? 'text-navy-400' : 'text-navy-950', visibleSearch ? 'mt-2' : '']"
         :disabled="disabled"
+        aria-haspopup="listbox"
+        :aria-expanded="isOpen"
         v-bind="$attrs"
       >
         <span class="truncate">{{ displayValue || placeholder || 'Select option' }}</span>
-        <svg class="size-4 text-gray-500 transition-transform" :class="{'rotate-180': isOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <svg class="size-4 text-navy-400 transition-transform" :class="{'rotate-180': isOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
         </svg>
       </button>
@@ -24,24 +41,31 @@
         leave-from-class="opacity-100"
         leave-to-class="opacity-0"
       >
-        <div v-if="isOpen" class="absolute z-50 mt-1 w-full max-h-72 overflow-hidden flex flex-col rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
-          <div class="p-2 border-b border-gray-100 shrink-0">
-             <input type="text" v-model="searchQuery" class="w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-brand focus:ring-brand" placeholder="Search..." ref="searchInput" />
+        <div v-if="isOpen" class="absolute z-50 mt-2 w-full max-h-72 overflow-hidden flex flex-col rounded-2xl border border-navy-100 bg-white shadow-soft focus:outline-none sm:text-sm">
+          <div v-if="!visibleSearch" class="p-2 border-b border-navy-100 shrink-0">
+             <input
+               type="text"
+               v-model="searchQuery"
+               class="w-full rounded border border-navy-200 px-3 py-2 text-sm focus:border-brand focus:ring-brand"
+               :placeholder="searchPlaceholder || 'Search...'"
+               ref="searchInput"
+               aria-label="Search options"
+             />
           </div>
-          <div class="overflow-y-auto overflow-x-hidden flex-1 p-1">
+          <div class="overflow-y-auto overflow-x-hidden flex-1 p-1" role="listbox">
             <div
               v-if="placeholder && !required"
               @click="selectOption('')"
-              class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-brand/5 text-gray-900 rounded"
+              class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-brand/5 text-navy-950 rounded"
             >
               <span class="block truncate" :class="modelValue === '' ? 'font-semibold text-brand' : 'font-normal'">{{ placeholder }}</span>
             </div>
-            <div v-if="filteredOptions.length === 0" class="py-3 px-3 text-gray-500 text-center text-sm">No results found</div>
+            <div v-if="filteredOptions.length === 0" class="py-3 px-3 text-navy-400 text-center text-sm">No results found</div>
             <div
               v-for="option in filteredOptions"
               :key="option.value"
               @click="selectOption(option.value)"
-              class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-brand/5 text-gray-900 rounded"
+              class="relative cursor-pointer select-none py-2 pl-3 pr-9 hover:bg-brand/5 text-navy-950 rounded"
             >
               <span class="block truncate" :class="modelValue === option.value ? 'font-semibold text-brand' : 'font-normal'">
                 {{ option.label }}
@@ -57,7 +81,7 @@
       </transition>
     </div>
     <p v-if="error" class="text-xs text-red-500 mt-1">{{ error }}</p>
-    <p v-else-if="hint" class="text-xs text-gray-500 mt-1">{{ hint }}</p>
+    <p v-else-if="hint" class="text-xs text-navy-400 mt-1">{{ hint }}</p>
   </div>
 </template>
 
@@ -75,6 +99,8 @@ const props = defineProps({
   },
   label: String,
   placeholder: String,
+  searchPlaceholder: String,
+  visibleSearch: Boolean,
   options: {
     type: Array as PropType<Array<{ label: string; value: string | number }>>,
     required: true,
@@ -96,7 +122,7 @@ const toggleDropdown = async () => {
   if (!props.disabled) {
     isOpen.value = !isOpen.value;
     if (isOpen.value) {
-      searchQuery.value = '';
+      if (!props.visibleSearch) searchQuery.value = '';
       await nextTick();
       if (searchInput.value) {
         searchInput.value.focus();
@@ -105,9 +131,14 @@ const toggleDropdown = async () => {
   }
 };
 
+const openFromSearch = () => {
+  if (!props.disabled) isOpen.value = true;
+};
+
 const selectOption = (value: string | number) => {
   emit('update:modelValue', value);
   isOpen.value = false;
+  searchQuery.value = '';
 };
 
 const displayValue = computed(() => {
@@ -125,6 +156,7 @@ const filteredOptions = computed(() => {
 const handleClickOutside = (event: MouseEvent) => {
   if (dropdownRef.value && !dropdownRef.value.contains(event.target as Node)) {
     isOpen.value = false;
+    searchQuery.value = '';
   }
 };
 
