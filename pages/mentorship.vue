@@ -103,57 +103,28 @@
         Select a mentor or specialization track below to get started.
       </p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-        <!-- Mentor 1 -->
-        <div class="bg-[#F6F8FB] rounded-2xl p-6 border border-navy-100 flex flex-col items-center hover:shadow-md transition-shadow">
+      <div v-if="mentorsLoading" class="flex justify-center py-10"><span class="text-sm text-navy-400">Loading verified mentors…</span></div>
+
+      <div v-else-if="mentors.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+        <div v-for="mentor in mentors.slice(0, 4)" :key="mentor._id || mentor.id" class="bg-[#F7FAFC] rounded-2xl p-6 border border-navy-100 flex flex-col items-center hover:shadow-md transition-shadow">
           <div class="w-20 h-20 rounded-full bg-brand/10 text-brand font-bold text-xl mb-4 flex items-center justify-center border-2 border-brand/20">
-            RD
+            {{ String(mentor.firstName || mentor.name || 'M').charAt(0) }}{{ String(mentor.lastName || '').charAt(0) }}
           </div>
-          <h4 class="font-bold text-navy-950 text-base">Dr. Robert DeBate</h4>
-          <p class="text-xs text-brand font-semibold mb-2">Laboratory Director & Preceptor</p>
-          <p class="text-xs text-navy-400 text-center mb-4 leading-relaxed">20+ years leading clinical laboratories and advising medical laboratory science interns on career growth.</p>
-          <button @click="selectMentor('Quality Assurance')" class="mt-auto px-4 py-1.5 bg-white border border-brand text-brand hover:bg-brand hover:text-white rounded-lg text-xs font-semibold transition-colors">
-            Select Track &rarr;
+          <h4 class="font-bold text-navy-950 text-base">{{ mentor.firstName ? `${mentor.firstName} ${mentor.lastName || ''}`.trim() : mentor.name }}</h4>
+          <p class="text-xs text-brand font-semibold mb-2">{{ mentor.professionalBackground || mentor.title || 'Verified mentor' }}</p>
+          <p class="text-xs text-navy-400 text-center mb-4 leading-relaxed">{{ mentor.bio || 'Verified MedLabConvo mentor supporting students through the mentorship desk.' }}</p>
+          <button @click="selectMentor(mentor.professionalBackground || mentor.areaOfInterest || 'General Mentorship')" class="mt-auto px-4 py-1.5 bg-white border border-brand text-brand hover:bg-brand hover:text-white rounded-lg text-xs font-semibold transition-colors">
+            Request this mentor &rarr;
           </button>
         </div>
+      </div>
 
-        <!-- Mentor 2 -->
-        <div class="bg-[#F6F8FB] rounded-2xl p-6 border border-navy-100 flex flex-col items-center hover:shadow-md transition-shadow">
-          <div class="w-20 h-20 rounded-full bg-brand/10 text-brand font-bold text-xl mb-4 flex items-center justify-center border-2 border-brand/20">
-            PH
-          </div>
-          <h4 class="font-bold text-navy-950 text-base">Patricia Hayes, MSc, AMLSCN</h4>
-          <p class="text-xs text-brand font-semibold mb-2">Clinical Chemistry Specialist</p>
-          <p class="text-xs text-navy-400 text-center mb-4 leading-relaxed">Specialized in automated analytical workflows, QC troubleshooting, and exam revision for clinical biochemistry.</p>
-          <button @click="selectMentor('Clinical Chemistry')" class="mt-auto px-4 py-1.5 bg-white border border-brand text-brand hover:bg-brand hover:text-white rounded-lg text-xs font-semibold transition-colors">
-            Select Track &rarr;
-          </button>
-        </div>
-
-        <!-- Mentor 3 -->
-        <div class="bg-[#F6F8FB] rounded-2xl p-6 border border-navy-100 flex flex-col items-center hover:shadow-md transition-shadow">
-          <div class="w-20 h-20 rounded-full bg-brand/10 text-brand font-bold text-xl mb-4 flex items-center justify-center border-2 border-brand/20">
-            MB
-          </div>
-          <h4 class="font-bold text-navy-950 text-base">Michael Barnes, BMLS, FMLSCN</h4>
-          <p class="text-xs text-brand font-semibold mb-2">Hematology & Transfusion Lead</p>
-          <p class="text-xs text-navy-400 text-center mb-4 leading-relaxed">Extensive clinical bench leadership guiding students through blood bank procedures and diagnostic morphology.</p>
-          <button @click="selectMentor('Hematology')" class="mt-auto px-4 py-1.5 bg-white border border-brand text-brand hover:bg-brand hover:text-white rounded-lg text-xs font-semibold transition-colors">
-            Select Track &rarr;
-          </button>
-        </div>
-
-        <!-- Mentor 4 -->
-        <div class="bg-[#F6F8FB] rounded-2xl p-6 border border-navy-100 flex flex-col items-center hover:shadow-md transition-shadow">
-          <div class="w-20 h-20 rounded-full bg-brand/10 text-brand font-bold text-xl mb-4 flex items-center justify-center border-2 border-brand/20">
-            JB
-          </div>
-          <h4 class="font-bold text-navy-950 text-base">Jennifer Blake, PhD</h4>
-          <p class="text-xs text-brand font-semibold mb-2">Medical Microbiology Fellow</p>
-          <p class="text-xs text-navy-400 text-center mb-4 leading-relaxed">Focuses on antimicrobial resistance, clinical culture interpretation, and post-graduate scholarship applications.</p>
-          <button @click="selectMentor('Medical Microbiology')" class="mt-auto px-4 py-1.5 bg-white border border-brand text-brand hover:bg-brand hover:text-white rounded-lg text-xs font-semibold transition-colors">
-            Select Track &rarr;
-          </button>
+      <div v-else class="mx-auto max-w-xl rounded-2xl border border-dashed border-navy-200 bg-[#F7FAFC] p-8 text-center">
+        <h3 class="font-bold text-navy-950">Mentor directory coming together</h3>
+        <p class="mt-2 text-sm leading-relaxed text-navy-500">We are onboarding verified mentors now. Submit a mentorship request and our team will match you with the right preceptor, or apply to become a mentor yourself.</p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <NuxtLink to="/mentor-apply" class="btn-primary">Become a mentor</NuxtLink>
+          <a href="#request-form" class="btn-soft">Request a match</a>
         </div>
       </div>
     </section>
@@ -216,14 +187,20 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useAuth } from '@/composables/core/useAuth';
 import { useSeoMeta, useHead } from '#imports';
 import { CheckCircle, ArrowRight, MessageSquare, FileText, Award, Star, User } from 'lucide-vue-next';
 import { useCreateEnquiry } from '@/composables/modules/enquiries/useCreateEnquiry';
+import { useGetMentors } from '@/composables/modules/mentors/useGetMentors';
 
 const { isAuthenticated } = useAuth();
+const { mentors, loading: mentorsLoading, fetchMentors } = useGetMentors();
 const { createEnquiry, loading } = useCreateEnquiry();
+
+onMounted(() => {
+  fetchMentors();
+});
 
 const form = ref({
   name: '',

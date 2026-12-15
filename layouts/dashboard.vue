@@ -44,6 +44,10 @@
             <div class="nav-icon"><LayoutDashboard class="w-4 h-4 shrink-0" /></div>
             <span :class="isSidebarCollapsed ? 'lg:hidden' : ''" class="font-medium text-sm">Overview</span>
           </NuxtLink>
+          <NuxtLink to="/dashboard/profile" class="nav-item group" active-class="active-nav" @click="isMobileSidebarOpen = false" :title="isSidebarCollapsed ? 'My Profile' : ''">
+            <div class="nav-icon"><UserRound class="w-4 h-4 shrink-0" /></div>
+            <span :class="isSidebarCollapsed ? 'lg:hidden' : ''" class="font-medium text-sm">My Profile</span>
+          </NuxtLink>
           <NuxtLink v-if="user?.role === 'MENTOR'" to="/dashboard/mentor" class="nav-item group" active-class="active-nav" @click="isMobileSidebarOpen = false" :title="isSidebarCollapsed ? 'Mentor Hub' : ''">
             <div class="nav-icon"><UserCheck class="w-4 h-4 shrink-0" /></div>
             <span :class="isSidebarCollapsed ? 'lg:hidden' : ''" class="font-medium text-sm">Mentor Hub</span>
@@ -164,7 +168,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
 import { useRouter } from 'vue-router';
-import { Folder, Users, Briefcase, LogOut, Menu, CreditCard, LayoutDashboard, Calendar, Search, Bell, Sparkles, ShoppingBag, Target, BookOpen, ChevronLeft, ChevronRight, UserCheck } from 'lucide-vue-next';
+import { Folder, Users, Briefcase, LogOut, Menu, CreditCard, LayoutDashboard, Calendar, Search, Bell, Sparkles, ShoppingBag, Target, BookOpen, ChevronLeft, ChevronRight, UserCheck, UserRound } from 'lucide-vue-next';
 import { useAuth } from '@/composables/core/useAuth';
 import { useNotifications } from '@/composables/modules/notifications/useNotifications';
 import { useCustomModal } from '@/composables/core/useCustomModal';

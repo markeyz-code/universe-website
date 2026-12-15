@@ -118,24 +118,17 @@
       </div>
     </div>
 
-    <!-- Student feedback -->
+    <!-- Verified career stories -->
     <section v-if="!isAuthenticated" class="py-12 bg-white flex flex-col md:flex-row items-center justify-between gap-12 max-w-5xl mx-auto border-t border-b border-navy-100">
       <div class="md:w-1/3">
-        <h2 class="text-3xl font-bold text-navy-950 mb-2">Student Feedback</h2>
-        <p class="text-navy-500">Hear from MLS students placed through the Career Hub.</p>
+        <p class="section-label">Career stories</p>
+        <h2 class="mt-2 text-3xl font-bold text-navy-950 mb-2">Real placements, with permission.</h2>
+        <p class="text-navy-500">We publish placement feedback only from verified members who have agreed to share their experience.</p>
       </div>
-      <div class="md:w-2/3 bg-[#F6F8FB] p-8 rounded-xl border border-navy-100">
-         <div class="flex text-yellow-400 mb-4">
-           <Star v-for="i in 5" :key="i" class="w-4 h-4 fill-current" />
-         </div>
-         <p class="text-lg text-navy-950 font-medium mb-6">"I secured my clinical observation placement through this board without needing a complex corporate CV. The direct hospital connection was seamless."</p>
-         <div class="flex items-center gap-3">
-           <div class="w-10 h-10 bg-brand/10 text-brand rounded-full flex items-center justify-center font-bold text-xs">SM</div>
-           <div>
-             <h4 class="text-sm font-bold text-navy-950">Sarah Mitchell</h4>
-             <p class="text-xs text-navy-400">MLS Student, University of Ilorin Teaching Hospital (UITH)</p>
-           </div>
-         </div>
+      <div class="md:w-2/3 bg-[#F7FAFC] p-8 rounded-2xl border border-navy-100">
+        <p class="text-lg text-navy-950 font-medium mb-4">Have you secured a placement through the Career Hub? We would love to hear how it went.</p>
+        <p class="text-sm leading-relaxed text-navy-500 mb-6">We confirm your membership status and ask for explicit permission before publishing a name, photo or quote.</p>
+        <NuxtLink to="/contact" class="btn-primary">Share your placement story</NuxtLink>
       </div>
     </section>
 
@@ -206,7 +199,7 @@ import { ref } from 'vue';
 import { useAuth } from '@/composables/core/useAuth';
 import { useSiteSettings } from '@/composables/useSiteSettings';
 import { useSeoMeta, useHead } from '#imports';
-import { Star, CheckCircle2 } from 'lucide-vue-next';
+import { CheckCircle2 } from 'lucide-vue-next';
 
 definePageMeta({ layout: false });
 useSeoMeta({ 
