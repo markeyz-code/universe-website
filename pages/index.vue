@@ -187,6 +187,38 @@
       </div>
     </section>
 
+    <!-- Meet our mentors -->
+    <section v-if="siteSettings.sections?.mentorship" class="border-t border-navy-100 bg-white py-20 px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="section-label">Meet our mentors</p>
+            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-navy-950 md:text-4xl">People who have walked the path.</h2>
+            <p class="mt-3 max-w-2xl text-navy-500">Verified alumni, laboratory scientists and senior students supporting the next generation.</p>
+          </div>
+          <NuxtLink to="/mentorship" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand hover:text-brand-700">View all mentors <ArrowUpRight class="h-4 w-4" /></NuxtLink>
+        </div>
+        <div v-if="mentorsLoading" class="py-8 text-sm text-navy-400">Loading verified mentors…</div>
+        <div v-else-if="mentors.length" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <NuxtLink v-for="mentor in mentors.slice(0, 4)" :key="mentor._id || mentor.id" to="/mentorship#request-form" class="rounded-2xl border border-navy-100 bg-[#F7FAFC] p-5 transition hover:border-brand/40 hover:bg-white">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white">{{ String(mentor.firstName || 'M').charAt(0) }}{{ String(mentor.lastName || '').charAt(0) }}</div>
+            <h3 class="mt-4 font-bold text-navy-950">{{ mentor.firstName ? `${mentor.firstName} ${mentor.lastName || ''}`.trim() : mentor.name }}</h3>
+            <p class="mt-1 text-xs font-semibold text-brand">{{ mentor.professionalBackground || mentor.title || 'Verified mentor' }}</p>
+          </NuxtLink>
+        </div>
+        <div v-else class="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-navy-200 bg-[#F7FAFC] p-6 sm:flex-row sm:items-center">
+          <div>
+            <h3 class="font-bold text-navy-950">The mentor directory is growing</h3>
+            <p class="mt-1 text-sm text-navy-500">Our verified mentors are being onboarded. Join as a mentor or request a match in the meantime.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <NuxtLink to="/mentor-apply" class="btn-primary !px-5 !py-2.5 !text-xs">Become a mentor</NuxtLink>
+            <NuxtLink to="/mentorship" class="btn-soft !px-5 !py-2.5 !text-xs">Find a mentor</NuxtLink>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Why Join Us / Exclusive Access -->
     <section class="py-24 px-4 sm:px-6 lg:px-8 bg-white border-t border-navy-100">
       <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
@@ -607,9 +639,11 @@ import { useCreateEnquiry } from '@/composables/modules/enquiries/useCreateEnqui
 import { useGetEvents } from '@/composables/modules/events/useGetEvents';
 import { useGetArticles } from '@/composables/modules/articles/useGetArticles';
 import { useSiteSettings } from '@/composables/useSiteSettings';
+import { useGetMentors } from '@/composables/modules/mentors/useGetMentors';
 
 const { settings: siteSettings } = useSiteSettings('universe');
 const { loading: loadingEvents, events, fetchEvents } = useGetEvents();
+const { loading: mentorsLoading, mentors, fetchMentors } = useGetMentors();
 const { loading: loadingArticles, articles, fetchArticles } = useGetArticles();
 
 const selectedEvent = ref<any>(null);
@@ -645,6 +679,7 @@ const registerForEvent = async () => {
 onMounted(() => {
   fetchEvents();
   fetchArticles();
+  fetchMentors();
 });
 
 useSeoMeta({
