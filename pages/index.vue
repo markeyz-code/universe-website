@@ -19,17 +19,27 @@
             </p>
             <div class="mt-8 flex flex-col sm:flex-row gap-3">
               <NuxtLink to="/register" class="btn-primary">
-                Apply for membership
+                Apply now
                 <ArrowRight class="w-4 h-4" />
               </NuxtLink>
-              <NuxtLink to="/login" class="btn-soft">
+              <NuxtLink to="/login?redirect=%2Fdashboard%2Fprofile" class="btn-soft">
                 Member sign in
               </NuxtLink>
+            </div>
+            <div class="mt-4 grid gap-3 text-xs leading-relaxed text-navy-500 sm:grid-cols-2">
+              <p><strong class="font-bold text-navy-900">Apply now</strong> — for new students. Verify a school document; no payment before approval.</p>
+              <p><strong class="font-bold text-navy-900">Member sign in</strong> — for approved members. Opens your profile and workspace.</p>
             </div>
             <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] font-semibold text-navy-500">
               <span class="inline-flex items-center gap-1.5"><ShieldCheck class="w-4 h-4 text-teal-500" /> Manual student verification</span>
               <span class="inline-flex items-center gap-1.5"><LockKeyhole class="w-4 h-4 text-teal-500" /> Secure Paystack payments</span>
               <span class="inline-flex items-center gap-1.5"><BadgeCheck class="w-4 h-4 text-teal-500" /> Built for MLS</span>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <NuxtLink to="/dashboard/vault" class="rounded-full border border-navy-100 bg-white px-3.5 py-1.5 text-[11px] font-bold text-brand transition hover:border-brand/40">Explore resources</NuxtLink>
+              <NuxtLink to="/mentorship" class="rounded-full border border-navy-100 bg-white px-3.5 py-1.5 text-[11px] font-bold text-brand transition hover:border-brand/40">Find a mentor</NuxtLink>
+              <NuxtLink to="/career" class="rounded-full border border-navy-100 bg-white px-3.5 py-1.5 text-[11px] font-bold text-brand transition hover:border-brand/40">View career opportunities</NuxtLink>
+              <NuxtLink to="/dashboard/events" class="rounded-full border border-navy-100 bg-white px-3.5 py-1.5 text-[11px] font-bold text-brand transition hover:border-brand/40">Join an event</NuxtLink>
             </div>
           </div>
 
@@ -226,49 +236,34 @@
       </div>
     </section>
 
-    <!-- Testimonial Section -->
-    <section v-if="siteSettings.sections?.testimonials" class="py-24 px-4 sm:px-6 lg:px-8 bg-[#F6F8FB] border-t border-navy-100">
-      <div class="max-w-7xl mx-auto">
-        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <h2 class="text-3xl md:text-4xl font-bold text-navy-950 tracking-tight">Hear from Our Members</h2>
-          <p class="text-lg text-navy-500">See how UniVerse has empowered Medical Laboratory Science students and alumni across universities.</p>
+    <!-- Member Stories -->
+    <section v-if="siteSettings.sections?.testimonials" class="py-24 px-4 sm:px-6 lg:px-8 bg-[#F7FAFC] border-t border-navy-100">
+      <div class="max-w-6xl mx-auto">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="section-label">Member stories</p>
+          <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-navy-950 md:text-4xl">Only genuine, verifiable experiences.</h2>
+          <p class="mt-4 text-lg text-navy-500">We publish a story only after confirming the member’s status and receiving permission to share it.</p>
         </div>
-        <div class="relative max-w-4xl mx-auto">
-          <div class="overflow-hidden relative">
-            <div 
-              class="flex transition-transform duration-500 ease-in-out"
-              :style="{ transform: `translateX(-${currentTestimonial * 100}%)` }"
-            >
-              <div v-for="(testimonial, index) in testimonials" :key="index" class="w-full flex-shrink-0 px-4">
-                <div class="bg-white p-6 md:p-12 rounded-xl shadow-sm border border-navy-100 text-center relative">
-                  <div class="absolute top-6 left-1/2 -translate-x-1/2 text-gray-200 opacity-50">
-                    <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
-                  </div>
-                  <p class="text-lg md:text-2xl text-navy-700 italic relative z-10 mb-8 mt-6">"{{ testimonial.text }}"</p>
-                  <div class="flex flex-col items-center">
-                    <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-brand/20 shadow-sm mb-3">
-                      <img v-if="testimonial.image" :src="testimonial.image" :alt="testimonial.name" class="w-full h-full object-cover" />
-                      <div v-else class="w-full h-full bg-brand/10 text-brand font-bold flex items-center justify-center">{{ testimonial.initials }}</div>
-                    </div>
-                    <h4 class="font-bold text-navy-950 text-lg">{{ testimonial.name }}</h4>
-                    <p class="text-xs font-semibold text-brand uppercase tracking-wider">{{ testimonial.role }}</p>
-                    <p class="text-xs text-navy-400 mt-0.5">{{ testimonial.school }}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <div class="rounded-2xl border border-navy-100 bg-white p-6">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand"><ShieldCheck class="h-5 w-5" /></span>
+            <h3 class="mt-4 font-bold text-navy-950">Verified members</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy-500">Every story comes from a member whose student or professional status has been reviewed.</p>
           </div>
-          <!-- Testimonial Controls -->
-          <div class="flex justify-center gap-2 mt-8">
-            <button 
-              v-for="(_, index) in testimonials" 
-              :key="'test-ind-'+index"
-              @click="currentTestimonial = index"
-              class="w-3 h-3 rounded-full transition-all duration-300"
-              :class="currentTestimonial === index ? 'bg-brand scale-125' : 'bg-gray-300 hover:bg-gray-400'"
-              aria-label="Go to testimonial"
-            ></button>
+          <div class="rounded-2xl border border-navy-100 bg-white p-6">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand"><Check class="h-5 w-5" /></span>
+            <h3 class="mt-4 font-bold text-navy-950">Permission first</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy-500">We never publish names, photos or quotes without explicit consent from the member.</p>
           </div>
+          <div class="rounded-2xl border border-navy-100 bg-white p-6">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand"><BadgeCheck class="h-5 w-5" /></span>
+            <h3 class="mt-4 font-bold text-navy-950">Real outcomes</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy-500">Stories focus on studying, mentorship, placements and the practical path into the laboratory.</p>
+          </div>
+        </div>
+        <div class="mt-8 flex flex-col items-center gap-3 text-center">
+          <NuxtLink to="/contact" class="btn-primary">Share your UniVerse story</NuxtLink>
+          <p class="text-xs text-navy-400">We’ll confirm your membership status and ask for permission before publishing.</p>
         </div>
       </div>
     </section>
@@ -304,8 +299,25 @@
           <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-brand mx-auto"></div>
         </div>
         
-        <div v-else-if="events.length === 0" class="text-center py-12 text-navy-400">
-          No upcoming events at the moment.
+        <div v-else-if="events.length === 0" class="grid gap-6 md:grid-cols-3">
+          <NuxtLink to="/community#announcements" class="group rounded-2xl border border-navy-100 bg-white p-6 transition hover:border-brand/40 hover:shadow-card">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand">Announcements</span>
+            <h3 class="mt-3 text-xl font-bold text-navy-950">What’s new in UniVerse</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy-500">Application updates, mentor openings and community announcements.</p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand">Read updates <ArrowUpRight class="h-4 w-4" /></span>
+          </NuxtLink>
+          <NuxtLink to="/community#events" class="group rounded-2xl border border-navy-100 bg-white p-6 transition hover:border-brand/40 hover:shadow-card">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand">Past events</span>
+            <h3 class="mt-3 text-xl font-bold text-navy-950">Highlights &amp; recaps</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy-500">Revisit sessions, webinars and networking activities from the community.</p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand">View archive <ArrowUpRight class="h-4 w-4" /></span>
+          </NuxtLink>
+          <NuxtLink to="/community#discussions" class="group rounded-2xl border border-navy-100 bg-white p-6 transition hover:border-brand/40 hover:shadow-card">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand">Discussions</span>
+            <h3 class="mt-3 text-xl font-bold text-navy-950">Learn with your peers</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy-500">Peer conversations, study questions and advice from further along the path.</p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand">Join the conversation <ArrowUpRight class="h-4 w-4" /></span>
+          </NuxtLink>
         </div>
 
         <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:p-8">
@@ -683,49 +695,20 @@ const resetInterval = () => {
   slideInterval = setInterval(nextSlide, 5000);
 };
 
-// Testimonials (Enhanced with photo, full name, role, and institution)
-const currentTestimonial = ref(0);
-const testimonials = [
-  { 
-    text: 'The Vault has been a lifesaver during my university rotations and exam prep. Having past questions and organized bench protocols in one place gave me complete confidence.', 
-    name: 'Sarah Jenkins', 
-    role: '400L MLS Student', 
-    school: 'University of Lagos (UNILAG)', 
-    initials: 'SJ',
-    image: '/images/black_african_medical_students.jpg'
-  },
-  { 
-    text: 'Through the UniVerse mentorship initiative, I connected with a Senior Laboratory Scientist who guided me through hematology case studies and interview readiness.', 
-    name: 'Michael Osei', 
-    role: 'MLS Graduate & Research Intern', 
-    school: 'University of Ibadan (UI)', 
-    initials: 'MO',
-    image: '/images/black_african_lab_scientist.jpg'
-  },
-  { 
-    text: 'An indispensable ecosystem for every aspiring Medical Laboratory Scientist. The community is focused, noise-free, and directly tailored to our curriculum.', 
-    name: 'Elena Vance', 
-    role: '500L BMLS Candidate', 
-    school: 'University of Nigeria, Nsukka (UNN)', 
-    initials: 'EV',
-    image: '/images/black_african_medical_career.jpg'
-  },
-];
-
 // FAQs (Expanded comprehensive database)
 const openFaq = ref<number | null>(null);
 const faqs = [
   { 
     question: 'How do I join the UniVerse community?', 
-    answer: 'Simply click "Apply for Access" or "Get Started". You will enter your basic profile details, verify your email with a 4-digit OTP, select your university and programme, and upload an academic verification document. Once submitted, our verification team will review your application within 12–24 hours.' 
+    answer: 'Click "Apply now". Enter your basic details, verify your email, search for your university, choose your programme and document type, then upload one current school document. Our team reviews applications manually within 24–48 hours; payment is requested only after approval.' 
   },
   { 
     question: 'How does the credential verification process work and what documents are accepted?', 
-    answer: 'To protect academic integrity and maintain an exclusive, high-signal community for Medical Laboratory Science students, every applicant must upload a qualifying document. Acceptable proofs include: a valid Student ID Card, Official University Admission Letter, Current Semester Course Registration Slip, or an Institutional Clinical Posting Letter (PDF, JPG, or PNG up to 5MB).' 
+    answer: 'To protect academic integrity and maintain an exclusive, high-signal community for Medical Laboratory Science students, every applicant must upload a qualifying document. Acceptable proofs include: a current Student ID Card, school fees receipt, online course registration form, admission letter, or another school document (PDF, JPG, or PNG up to 5MB).' 
   },
   { 
     question: 'How do I navigate registration and download my instant digital student card?', 
-    answer: 'Once your registration and credentials are authenticated, log into your student dashboard. Head over to the Verification / Profile tab to view your official UniVerse Verified Member status and instantly download or print your customized Digital Student Identity Card.' 
+    answer: 'Once approved, sign in and open "My Profile" in the dashboard sidebar. It shows your verified member status, university, programme and digital member card. You can choose a subscription plan from the Subscription page after approval.' 
   },
   { 
     question: 'How do I access The Vault and proprietary study resources?', 

@@ -23,6 +23,30 @@
       </div>
     </div>
 
+    <!-- Browse by Subject -->
+    <section class="rounded-2xl border border-navy-100 bg-white p-5 sm:p-6">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="section-label">Browse by subject</p>
+          <h2 class="mt-1 font-display text-xl font-bold text-navy-950">Start with your specialty</h2>
+        </div>
+        <button v-if="activeSubject !== 'All subjects'" type="button" @click="activeSubject = 'All subjects'" class="text-xs font-bold text-brand hover:underline">Clear subject filter</button>
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <button
+          v-for="subject in subjects"
+          :key="'subject-' + subject.name"
+          type="button"
+          class="rounded-xl border p-3 text-left transition"
+          :class="activeSubject === subject.name ? 'border-brand bg-brand text-white shadow-sm' : 'border-navy-100 bg-[#F7FAFC] hover:border-brand/40 hover:bg-white'"
+          @click="activeSubject = subject.name"
+        >
+          <span class="block text-xs font-extrabold" :class="activeSubject === subject.name ? 'text-white' : 'text-navy-900'">{{ subject.name }}</span>
+          <span class="mt-1 block text-[10px] leading-snug" :class="activeSubject === subject.name ? 'text-white/75' : 'text-navy-400'">{{ subject.description }}</span>
+        </button>
+      </div>
+    </section>
+
     <!-- Category Filters & View Toggle -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
       <div class="flex flex-wrap gap-2">
@@ -64,7 +88,7 @@
       </div>
       <h3 class="text-xl font-bold text-navy-950 mb-2">No resources found</h3>
       <p class="text-navy-400 mb-6 max-w-sm mx-auto">We couldn't find any materials matching your criteria. Try adjusting your filters or search term.</p>
-      <button v-if="searchQuery || activeCategory !== 'All'" @click="searchQuery = ''; activeCategory = 'All'" class="px-6 py-2.5 bg-brand text-white rounded-xl text-sm font-bold hover:bg-brand/90 transition-all shadow-md shadow-brand/20">
+      <button v-if="searchQuery || activeCategory !== 'All'" @click="searchQuery = ''; activeCategory = 'All'; activeSubject = 'All subjects'" class="px-6 py-2.5 bg-brand text-white rounded-xl text-sm font-bold hover:bg-brand/90 transition-all shadow-md shadow-brand/20">
         Clear filters
       </button>
     </div>
@@ -85,7 +109,7 @@
           <div class="flex-1">
             <div class="flex items-start justify-between mb-4">
               <span class="inline-flex items-center bg-brand/10 text-brand text-[10px] font-extrabold px-2.5 py-1.5 rounded-lg uppercase tracking-wider">
-                {{ resource.category }}
+                {{ resource.subject || resource.category }}
               </span>
               <span class="text-[10px] font-extrabold text-navy-400 tracking-wider uppercase bg-navy-50 px-2.5 py-1.5 rounded-lg">
                 <span v-if="resource.isPremium" class="text-yellow-600 mr-1">⭐ PREMIUM</span>
@@ -200,7 +224,7 @@
               <label class="block text-sm font-bold text-navy-700 mb-1">Description</label>
               <textarea v-model="uploadForm.description" rows="3" class="w-full px-4 py-2 border border-navy-100 rounded-xl focus:ring-2 focus:ring-brand focus:border-brand" placeholder="What will they learn?"></textarea>
             </div>
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
                 <label class="block text-sm font-bold text-navy-700 mb-1">Category</label>
                 <UiSelect
@@ -212,6 +236,15 @@
                     { label: 'Study Guide', value: 'Study Guide' },
                     { label: 'Clinical', value: 'Clinical' }
                   ]"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-navy-700 mb-1">Subject</label>
+                <UiSelect
+                  id="subject"
+                  v-model="uploadForm.subject"
+                  placeholder="Select Subject"
+                  :options="subjects.map(item => ({ label: item.name, value: item.name }))"
                 />
               </div>
               <div>
@@ -258,6 +291,14 @@ const { loading: accessLoading, accessResource, buyResource } = useAccessResourc
 
 const searchQuery = ref('');
 const activeCategory = ref('All');
+const activeSubject = ref('All subjects');
+const subjects = [
+  { name: 'Haematology', description: 'Blood, cells and morphology' },
+  { name: 'Chemical Pathology', description: 'Biochemistry and analytes' },
+  { name: 'Medical Microbiology', description: 'Culture, infection and ID' },
+  { name: 'Parasitology', description: 'Parasites and diagnostic methods' },
+  { name: 'Immunology', description: 'Immunity, serology and assays' },
+];
 const viewMode = ref<'grid' | 'list'>('grid');
 
 const activeResourceUrl = ref<string | null>(null);
@@ -269,16 +310,20 @@ const uploadForm = ref({
   title: '',
   description: '',
   category: 'Video',
+  subject: '',
   price: 0,
   fileUrl: '',
 });
 
 const filteredResources = computed(() => {
   return resources.value.filter(resource => {
-    const matchesSearch = resource.title.toLowerCase().includes(searchQuery.value.toLowerCase()) || 
-                          (resource.description && resource.description.toLowerCase().includes(searchQuery.value.toLowerCase()));
+    const term = searchQuery.value.toLowerCase();
+    const matchesSearch = resource.title.toLowerCase().includes(term) ||
+                          (resource.description && resource.description.toLowerCase().includes(term)) ||
+                          (resource.subject && resource.subject.toLowerCase().includes(term));
     const matchesCategory = activeCategory.value === 'All' || resource.category === activeCategory.value;
-    return matchesSearch && matchesCategory;
+    const matchesSubject = activeSubject.value === 'All subjects' || String(resource.subject || '').toLowerCase() === activeSubject.value.toLowerCase();
+    return matchesSearch && matchesCategory && matchesSubject;
   });
 });
 
@@ -335,6 +380,7 @@ const submitUpload = async () => {
       title: uploadForm.value.title,
       description: uploadForm.value.description,
       category: uploadForm.value.category,
+      subject: uploadForm.value.subject,
       type: uploadForm.value.category === 'Video' ? 'VIDEO' : 'PDF',
       fileUrl: uploadForm.value.fileUrl,
       price: uploadForm.value.price * 100, // convert to kobo
@@ -342,7 +388,7 @@ const submitUpload = async () => {
     });
     showToast({ title: 'Success', message: 'Premium course published successfully!', type: 'success' });
     isUploadModalOpen.value = false;
-    uploadForm.value = { title: '', description: '', category: 'Video', price: 0, fileUrl: '' };
+    uploadForm.value = { title: '', description: '', category: 'Video', subject: '', price: 0, fileUrl: '' };
     getResources();
   } catch (err: any) {
     showToast({ title: 'Error', message: err.message || 'Failed to publish course', type: 'error' });

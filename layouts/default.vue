@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-[#F6F8FB] font-sans">
+  <div class="min-h-screen flex flex-col bg-[#F6F8FB] font-sans pb-20 lg:pb-0">
     <!-- Utility bar -->
     <div class="bg-navy-950 text-white/65">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
@@ -45,7 +45,7 @@
               </NuxtLink>
             </template>
             <template v-else>
-              <NuxtLink to="/login" class="hidden sm:block px-4 py-2 text-[13px] font-bold text-navy-600 hover:text-brand transition-colors">
+              <NuxtLink to="/login?redirect=%2Fdashboard%2Fprofile" class="hidden sm:block px-4 py-2 text-[13px] font-bold text-navy-600 hover:text-brand transition-colors">
                 Sign in
               </NuxtLink>
               <NuxtLink to="/register" class="btn-primary !hidden sm:!inline-flex !px-5 !py-2.5 !text-[13px]">
@@ -90,7 +90,7 @@
             <NuxtLink to="/mentor-apply" @click="mobileMenuOpen = false" class="px-4 py-3 rounded-xl text-sm font-semibold text-navy-700 hover:bg-brand-50 hover:text-brand transition-colors text-center">Become a mentor</NuxtLink>
             <NuxtLink v-if="isLoggedIn" to="/dashboard/overview" @click="mobileMenuOpen = false" class="px-4 py-3 rounded-xl text-sm font-bold bg-brand text-white text-center">Dashboard</NuxtLink>
             <template v-else>
-              <NuxtLink to="/login" @click="mobileMenuOpen = false" class="px-4 py-3 rounded-xl text-sm font-bold bg-navy-50 text-navy-900 text-center">Sign in</NuxtLink>
+              <NuxtLink to="/login?redirect=%2Fdashboard%2Fprofile" @click="mobileMenuOpen = false" class="px-4 py-3 rounded-xl text-sm font-bold bg-navy-50 text-navy-900 text-center">Sign in</NuxtLink>
               <NuxtLink to="/register" @click="mobileMenuOpen = false" class="px-4 py-3 rounded-xl text-sm font-bold bg-brand text-white text-center">Apply now</NuxtLink>
             </template>
           </nav>
@@ -177,12 +177,29 @@
         </div>
       </div>
     </footer>
+
+    <!-- Mobile bottom navigation -->
+    <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-navy-100 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label="Mobile navigation">
+      <div class="grid grid-cols-5">
+        <NuxtLink
+          v-for="item in mobileNav"
+          :key="'bottom-' + item.label"
+          :to="item.to"
+          class="flex flex-col items-center gap-1 py-2.5 text-[10px] font-semibold text-navy-400"
+          :active-class="item.to === '/' ? '' : '!text-brand'"
+          :exact-active-class="item.to === '/' ? '!text-brand' : ''"
+        >
+          <component :is="item.icon" class="h-5 w-5" />
+          {{ item.label }}
+        </NuxtLink>
+      </div>
+    </nav>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import { Mail, Phone, MapPin } from 'lucide-vue-next';
+import { Mail, Phone, MapPin, Home, Users as UsersIcon, FolderOpen, Briefcase, GraduationCap, UserRound } from 'lucide-vue-next';
 import { useCreateEnquiry } from '@/composables/modules/enquiries/useCreateEnquiry';
 import { useAuth } from '@/composables/core/useAuth';
 
@@ -198,6 +215,14 @@ const navItems = [
   { label: 'Career', to: '/career' },
   { label: 'Mentors', to: '/mentorship' },
   { label: 'Pricing', to: '/pricing' },
+];
+
+const mobileNav = [
+  { label: 'Home', to: '/', icon: Home },
+  { label: 'Community', to: '/community', icon: UsersIcon },
+  { label: 'Vault', to: '/dashboard/vault', icon: FolderOpen },
+  { label: 'Career', to: '/career', icon: Briefcase },
+  { label: 'Mentors', to: '/mentorship', icon: GraduationCap },
 ];
 
 onMounted(() => {

@@ -20,7 +20,7 @@
     </section>
 
     <!-- Alternating Features -->
-    <section class="py-24 bg-white">
+    <section id="discussions" class="py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-32">
         <!-- Feature 1 -->
         <div class="flex flex-col lg:flex-row items-center gap-16">
@@ -58,13 +58,44 @@
       </div>
     </section>
 
+    <!-- Announcements -->
+    <section id="announcements" class="py-24 bg-white border-t border-navy-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="text-sm font-semibold text-brand tracking-wider uppercase">Announcements</span>
+          <h2 class="text-3xl font-bold text-navy-950 mt-2">What’s happening in UniVerse</h2>
+          <p class="text-navy-500 mt-3">Important community updates, application windows and new opportunities.</p>
+        </div>
+        <div class="grid gap-6 md:grid-cols-3">
+          <NuxtLink to="/mentor-apply" class="group rounded-2xl border border-navy-100 bg-[#F7FAFC] p-6 transition hover:border-brand/40 hover:bg-white">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand">Mentors</span>
+            <h3 class="mt-3 text-xl font-bold text-navy-950">Mentor applications are open</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy-500">Experienced laboratory professionals and senior students can now apply to mentor the next generation.</p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand">Apply to mentor <ArrowRight class="h-4 w-4" /></span>
+          </NuxtLink>
+          <NuxtLink to="/register" class="group rounded-2xl border border-navy-100 bg-[#F7FAFC] p-6 transition hover:border-brand/40 hover:bg-white">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand">Catalogue</span>
+            <h3 class="mt-3 text-xl font-bold text-navy-950">300+ universities, one programme list</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy-500">The university picker is searchable and Medical Laboratory Science now applies across every listed school.</p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand">Search schools <ArrowRight class="h-4 w-4" /></span>
+          </NuxtLink>
+          <NuxtLink to="/register" class="group rounded-2xl border border-navy-100 bg-[#F7FAFC] p-6 transition hover:border-brand/40 hover:bg-white">
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand">Verification</span>
+            <h3 class="mt-3 text-xl font-bold text-navy-950">Plan-after-approval is live</h3>
+            <p class="mt-2 text-sm leading-relaxed text-navy-500">Submit your school document first. Payment is only requested after the team approves your application.</p>
+            <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand">Apply now <ArrowRight class="h-4 w-4" /></span>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
     <!-- Events Section -->
-    <section class="py-24 bg-[#F6F8FB]">
+    <section id="events" class="py-24 bg-[#F6F8FB]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
-          <span class="text-sm font-semibold text-brand tracking-wider uppercase">Upcoming</span>
-          <h2 class="text-3xl font-bold text-navy-950 mt-2">Events</h2>
-          <p class="text-navy-500 mt-4">Learn from experts in your field</p>
+          <span class="text-sm font-semibold text-brand tracking-wider uppercase">Community archive</span>
+          <h2 class="text-3xl font-bold text-navy-950 mt-2">Past events &amp; highlights</h2>
+          <p class="text-navy-500 mt-4">Recaps and recordings from recent UniVerse activities.</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-8">
@@ -116,7 +147,7 @@
         </div>
         
         <div class="text-center mt-10">
-          <button class="px-6 py-2 border border-navy-200 rounded text-sm font-medium text-navy-700 hover:bg-navy-50">View all</button>
+          <NuxtLink to="/dashboard/events" class="px-6 py-2 border border-navy-200 rounded-lg text-sm font-medium text-navy-700 hover:bg-navy-50">View events hub</NuxtLink>
         </div>
       </div>
     </section>
