@@ -238,7 +238,7 @@ useSeoMeta({
   description: 'Join the exclusive community of verified Medical Laboratory Science Students.',
   ogTitle: 'Apply for Membership - UniVerse MLS Community',
   ogDescription: 'Join the exclusive community of verified Medical Laboratory Science Students.',
-  ogImage: '/team-photos/team-microscope-group.jpg',
+  ogImage: '/team-photos/team-titration.jpg',
   twitterCard: 'summary_large_image',
 })
 
